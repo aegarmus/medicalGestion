@@ -28,11 +28,11 @@ export class Componentes {
                                     </h6>
                                     <p class="text-muted small mb-1">
 
-                                        nombre parentesco
+                                        ${paciente.apoderado.nombreCompleto} - ${paciente.apoderado.parentesco}
                                     </p>
                                     <p class="text-muted small mb-1">
                                         <i class="bi bi-telephone"></i>
-                                        Telefono
+                                        ${paciente.apoderado.telefono}
                                     </p>
                                 </div>
                             </div>

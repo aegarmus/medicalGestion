@@ -14,7 +14,9 @@ export class Auth { // ESTA CLASE NO CREA OBJETOS! -> Sirve para darle identidad
             Auth.medicoActual = medico
             alert(`Dr. ${medico.nombreCompleto} logueado con éxito`)
             Render.mostrarDashboard(Auth.medicoActual)
-            Render.mostrarPacientes(Auth.medicoActual)
+            Render.mostrarPacientes(Auth.medicoActual.pacientes)
+
+            return Auth.medicoActual
         } else {
             alert('Error al loguear al medico')
         }

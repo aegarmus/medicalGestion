@@ -11,7 +11,8 @@
  */
 
 import { REGEX_NAME } from "../utils/constants.js"
-import { Validator } from "../utils/validarNombres.js"
+import { Validator } from "../utils/validador.js"
+import { Apoderado } from "./Apoderado.js"
 
 export class Paciente {
     #id
@@ -22,13 +23,12 @@ export class Paciente {
     #apoderado = null
     #isAlta = false
 
-    constructor(nombre, apellido, fechaNacimiento, diagnostico, apoderado) {
+    constructor(nombre, apellido, fechaNacimiento, diagnostico) {
         this.#id = crypto.randomUUID()
         this.#nombre = Validator.nombre(nombre, REGEX_NAME, 'Nombre paciente no valido')
         this.#apellido = Validator.nombre(apellido, REGEX_NAME, 'Apellido paciente no valido')
         this.#fechaNacimiento = fechaNacimiento
         this.#diagnostico = diagnostico
-        this.#apoderado = apoderado
         this.#isAlta = false
     }
 
@@ -109,5 +109,13 @@ export class Paciente {
 
     setIsAlta() {
         return !this.#isAlta
+    }
+
+    agregarApoderado(apoderado) {
+        if(!(apoderado instanceof Apoderado)) {
+            throw new Error('El apoderado debe ser una instancia válida')
+        }
+
+        this.#apoderado = apoderado
     }
 }

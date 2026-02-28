@@ -9,7 +9,7 @@ Medico:
 */
 
 import { REGEX_NAME } from "../utils/constants.js"
-import { Validator } from "../utils/validarNombres.js"
+import { Validator } from "../utils/validador.js"
 
 export class Medico {
     #id
@@ -57,7 +57,7 @@ export class Medico {
     }
 
     get pacientes() {
-        return this.#pacientes
+        return [...this.#pacientes]
     }
 
     get usuario() {

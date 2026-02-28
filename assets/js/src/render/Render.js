@@ -15,14 +15,9 @@ export class Render {
         medicoInfo.textContent = `Dr. ${medicoActual.nombreCompleto} - usuario: ${medicoActual.usuario}`
     }
 
-    static mostrarPacientes(medicoActual) {
-        if (!medicoActual) return
-
-        const pacientes = medicoActual.pacientes
+    static mostrarPacientes(pacientes) {
         const listaPacientes = document.querySelector('#patientList')
-
         const htmlCard = pacientes.map(paciente => Componentes.crearTarjetaPaciente(paciente)).join('')
-
         listaPacientes.innerHTML= htmlCard
     }
 }
